@@ -1,0 +1,5 @@
+package com.org.blog.repository;
+
+public class UserRepository {
+
+}

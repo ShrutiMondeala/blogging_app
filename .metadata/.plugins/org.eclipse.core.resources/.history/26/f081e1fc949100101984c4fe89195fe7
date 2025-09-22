@@ -1,0 +1,5 @@
+package com.org.blog.entity;
+
+public class User {
+
+}
