@@ -32,11 +32,25 @@ public class UserServiceImpl implements UserService{
 
     public String updateUser(UserDto userDto, int id){
 
-        repo.get
+        User user = repo.getById(id).orElseThrow(()-> new ResourceNotFoundException("User","Id",id));
+
+        user.setName(userDto.getName());
+        user.setAbout(userDto.getAbout());
+        user.setEmail(userDto.getEmail());
+        user.setPassword(userDto.getPassword());
+
+        repo.save(user);
+
+        return "User updated successfully";
     }
 
     public String deleteUser(int id){
-        // Implementation here
+
+        User user = repo.getById(id).orElseThrow(()-> new ResourceNotFoundException("User","Id",id));
+
+        repo.delete(user);
+
+        return "User deleted successfully";
     }
 
 }

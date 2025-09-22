@@ -17,6 +17,18 @@ public class UserController {
         return "User created successfully";
     }
 
+    @PutMapping("/updateuser/id")
+    public String updateUser(@RequestBody UserDto userDto, @PathVariable int id) {
+        userService.updateUser(userDto, id);
+        return "User updated successfully";
+    }
+
+    @DeleteMapping("/deleteuser/id")
+    public String deleteUser(@PathVariable int id) {
+        userService.deleteUser(id);
+        return "User deleted successfully";
+    }
+
 
 
 }
